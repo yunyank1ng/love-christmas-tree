@@ -1,0 +1,422 @@
+{
+  "title": "2024.12.24 — 2025.12.24",
+  "subtitle": "致我们的星河圣诞节",
+  "anniversaryStart": "2024-12-24",
+  "anniversaryEnd": "2025-12-24",
+  "totalItems": 12,
+  "totalChapters": 10,
+  "treeOrnamentCount": 12,
+  "music": {
+    "title": "在这里填写背景音乐名称",
+    "artist": "",
+    "src": "",
+    "loop": true,
+    "volume": 0.7
+  },
+  "letter": {
+    "title": "致亲爱的你（示例信件）",
+    "date": "2025.12.24",
+    "paragraphs": [
+      "这是一封预置在模板里的示例长信，点击圣诞树下发光的礼物盒即可拆开阅读。",
+      "你可以打开 public/data/memories.json，直接把 letter 字段里的 title、date、paragraphs 和 signature 替换成你想写给 TA 的专属心意。",
+      "支持多段落自动排版与平滑滚动，愿这棵星河圣诞树替你留住每一个闪闪发光的瞬间。圣诞快乐！"
+    ],
+    "signature": "永远爱你的 XXX"
+  },
+  "chapters": [
+    {
+      "order": 1,
+      "label": "#01",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_01",
+          "order": 1,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_01.png",
+          "thumb": "./media/thumb/sample_01.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #01：替换成你们初次相遇的第一张照片"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "label": "#02",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_02",
+          "order": 2,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_02.png",
+          "thumb": "./media/thumb/sample_02.png",
+          "width": 800,
+          "height": 600,
+          "aspect": 1.3333,
+          "mutedDefault": true,
+          "caption": "示例回忆 #02：支持横屏与竖屏照片原比例展示，不会裁切主体"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "label": "#03",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_03",
+          "order": 3,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_03.png",
+          "thumb": "./media/thumb/sample_03.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #03：把图片放入 public/media/full 与 thumb 目录即可"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "label": "#04",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_04",
+          "order": 4,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_04.png",
+          "thumb": "./media/thumb/sample_04.png",
+          "width": 800,
+          "height": 600,
+          "aspect": 1.3333,
+          "mutedDefault": true,
+          "caption": "示例回忆 #04：在 public/data/memories.json 修改每站配文与日期"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "label": "#05",
+      "count": 2,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_05",
+          "order": 5,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_05.png",
+          "thumb": "./media/thumb/sample_05.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #05-A：同一站支持放多张照片同屏并排拼贴展示"
+        },
+        {
+          "id": "sample_06",
+          "order": 5,
+          "subIndex": 2,
+          "type": "image",
+          "src": "./media/full/sample_06.png",
+          "thumb": "./media/thumb/sample_06.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #05-B：往同一站 items 数组里追加条目即可"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "label": "#06",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_07",
+          "order": 6,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_07.png",
+          "thumb": "./media/thumb/sample_07.png",
+          "width": 800,
+          "height": 600,
+          "aspect": 1.3333,
+          "mutedDefault": true,
+          "caption": "示例回忆 #06：圣诞树会自动随机挑选照片挂上暖金水晶相框"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "label": "#07",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_08",
+          "order": 7,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_08.png",
+          "thumb": "./media/thumb/sample_08.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #07：点击树上任意挂件，镜头会丝滑推近并展开大图"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "label": "#08",
+      "count": 2,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_09",
+          "order": 8,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_09.png",
+          "thumb": "./media/thumb/sample_09.png",
+          "width": 800,
+          "height": 600,
+          "aspect": 1.3333,
+          "mutedDefault": true,
+          "caption": "示例回忆 #08-A：旅行合集占位图（左）"
+        },
+        {
+          "id": "sample_10",
+          "order": 8,
+          "subIndex": 2,
+          "type": "image",
+          "src": "./media/full/sample_10.png",
+          "thumb": "./media/thumb/sample_10.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #08-B：旅行合集占位图（右），也支持混排静音短视频"
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "label": "#09",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_11",
+          "order": 9,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_11.png",
+          "thumb": "./media/thumb/sample_11.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #09：点击「星云散开」可以把所有照片展开成环绕星河画廊"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "label": "#10",
+      "count": 1,
+      "hasVideo": false,
+      "items": [
+        {
+          "id": "sample_12",
+          "order": 10,
+          "subIndex": 1,
+          "type": "image",
+          "src": "./media/full/sample_12.png",
+          "thumb": "./media/thumb/sample_12.png",
+          "width": 600,
+          "height": 800,
+          "aspect": 0.75,
+          "mutedDefault": true,
+          "caption": "示例回忆 #10：回忆播放完毕后，将点亮一棵只属于你们的 3D 圣诞树"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "sample_01",
+      "order": 1,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_01.png",
+      "thumb": "./media/thumb/sample_01.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #01：替换成你们初次相遇的第一张照片"
+    },
+    {
+      "id": "sample_02",
+      "order": 2,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_02.png",
+      "thumb": "./media/thumb/sample_02.png",
+      "width": 800,
+      "height": 600,
+      "aspect": 1.3333,
+      "mutedDefault": true,
+      "caption": "示例回忆 #02：支持横屏与竖屏照片原比例展示，不会裁切主体"
+    },
+    {
+      "id": "sample_03",
+      "order": 3,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_03.png",
+      "thumb": "./media/thumb/sample_03.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #03：把图片放入 public/media/full 与 thumb 目录即可"
+    },
+    {
+      "id": "sample_04",
+      "order": 4,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_04.png",
+      "thumb": "./media/thumb/sample_04.png",
+      "width": 800,
+      "height": 600,
+      "aspect": 1.3333,
+      "mutedDefault": true,
+      "caption": "示例回忆 #04：在 public/data/memories.json 修改每站配文与日期"
+    },
+    {
+      "id": "sample_05",
+      "order": 5,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_05.png",
+      "thumb": "./media/thumb/sample_05.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #05-A：同一站支持放多张照片同屏并排拼贴展示"
+    },
+    {
+      "id": "sample_06",
+      "order": 5,
+      "subIndex": 2,
+      "type": "image",
+      "src": "./media/full/sample_06.png",
+      "thumb": "./media/thumb/sample_06.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #05-B：往同一站 items 数组里追加条目即可"
+    },
+    {
+      "id": "sample_07",
+      "order": 6,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_07.png",
+      "thumb": "./media/thumb/sample_07.png",
+      "width": 800,
+      "height": 600,
+      "aspect": 1.3333,
+      "mutedDefault": true,
+      "caption": "示例回忆 #06：圣诞树会自动随机挑选照片挂上暖金水晶相框"
+    },
+    {
+      "id": "sample_08",
+      "order": 7,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_08.png",
+      "thumb": "./media/thumb/sample_08.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #07：点击树上任意挂件，镜头会丝滑推近并展开大图"
+    },
+    {
+      "id": "sample_09",
+      "order": 8,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_09.png",
+      "thumb": "./media/thumb/sample_09.png",
+      "width": 800,
+      "height": 600,
+      "aspect": 1.3333,
+      "mutedDefault": true,
+      "caption": "示例回忆 #08-A：旅行合集占位图（左）"
+    },
+    {
+      "id": "sample_10",
+      "order": 8,
+      "subIndex": 2,
+      "type": "image",
+      "src": "./media/full/sample_10.png",
+      "thumb": "./media/thumb/sample_10.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #08-B：旅行合集占位图（右），也支持混排静音短视频"
+    },
+    {
+      "id": "sample_11",
+      "order": 9,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_11.png",
+      "thumb": "./media/thumb/sample_11.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #09：点击「星云散开」可以把所有照片展开成环绕星河画廊"
+    },
+    {
+      "id": "sample_12",
+      "order": 10,
+      "subIndex": 1,
+      "type": "image",
+      "src": "./media/full/sample_12.png",
+      "thumb": "./media/thumb/sample_12.png",
+      "width": 600,
+      "height": 800,
+      "aspect": 0.75,
+      "mutedDefault": true,
+      "caption": "示例回忆 #10：回忆播放完毕后，将点亮一棵只属于你们的 3D 圣诞树"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#020510" />
+    <link rel="icon" type="image/svg+xml" href="./src/art/star.svg" />
+    <title>星河圣诞树 · 3D 纪念相册模板</title>
+  </head>
+  <body>
+    <canvas id="galaxy" aria-label="星河圣诞树，拖动可旋转，轻点相框查看回忆，轻点树下礼物或按回车读信，轻点小雪人或按空格让它们靠在一起"></canvas>
+    <button id="music" hidden></button>
+    <div id="days" hidden></div>
+    <main>
+      <section id="cover" hidden>
+        <div class="invitation">
+          <div class="binary-star" aria-hidden="true"></div>
+          <div class="cover-days"><span>相爱第</span> <b></b> <span>天</span></div>
+          <h1></h1>
+          <div id="dates"></div>
+          <button id="enter"><span>开启我们的星河回忆</span></button>
+          <div class="listening"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M3 16v-4a9 9 0 0 1 18 0v4M7 13H5a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h2zm10 0h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2z"/>
+          </svg>戴上耳机，聆听我们的故事</div>
+        </div>
+      </section>
+      <section id="story" hidden></section>
+      <div id="gathering" role="status" hidden><span>时光很长，也很短——</span><span>所有的回忆，汇聚成这棵只属于我们的树</span></div>
+      <section id="tree" hidden></section>
+    </main>
+    <dialog id="wish-card" aria-label="圣诞星愿"></dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

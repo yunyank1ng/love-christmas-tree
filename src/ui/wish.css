@@ -1,0 +1,142 @@
+#wish-card {
+  width: min(438px, 89vw);
+  background:
+    radial-gradient(ellipse 80% 48% at 50% 0%, #cc7a6442, transparent),
+    radial-gradient(ellipse 84% 50% at 90% 100%, #8f476142, transparent),
+    linear-gradient(153deg, #201623f7, #100e1bf7 60%, #251726f7);
+  color: var(--ivory); text-align: center;
+  border-radius: 23px; border: 1px solid #ffdaaa9c;
+  box-shadow: inset 0 0 44px #ffc28909, 0 15px 100px #010309bc;
+  backdrop-filter: blur(13px);
+  padding: clamp(18px,3dvh,32px) clamp(18px,4.8vw,34px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #ffdeaf66 transparent;
+}
+#wish-card[open] { animation: appear .6s .12s ease both }
+#wish-card::backdrop { background: #08031250 }
+body:has(#wish-card[open]) #tree { opacity: .26 }
+#wish-card::before {
+  content: ""; position: absolute; inset: 6px; border: 1px solid #ffd7ac2b;
+  border-radius: 17px; pointer-events: none;
+}
+#wish-card [data-close] {
+  position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; color: #ffe2c7;
+  border-radius: 50%; transition: background .25s;
+}
+#wish-card [data-close]:hover { background: #fbb88f1a }
+.wish-stars { position: absolute; inset: 0 0 auto; width: 100%; pointer-events: none }
+.wish-stars use { filter: drop-shadow(0 0 4px #ffb587); animation: starglow 3.6s ease-in-out infinite alternate }
+.wish-stars use:nth-of-type(even) { animation-delay: -3.6s }
+@keyframes starglow { from { opacity:.48 } to { opacity:1 } }
+#wish-card[open].sending { animation: post-wish .4s ease-out both; }
+#wish-card.sending::backdrop { background: transparent; }
+#wish-card.sending > * { pointer-events: none; }
+body:has(#wish-card[open].sending) :is(#tree,#days,#music) { opacity: 0; }
+@keyframes post-wish {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(6dvh) scale(.55,.34); }
+}
+#wish-card > svg:not(.wish-stars) {
+  width: clamp(68px,10dvh,98px); height: auto; color: var(--gold); filter: drop-shadow(0 0 12px #ffc58070)
+}
+#wish-card .eyebrow {
+  display: flex; align-items:center; justify-content:center; gap:14px; margin-top:7px;
+  color:var(--gold); text-shadow:0 0 14px #fccf8059; font:400 14px/1.5 var(--serif); letter-spacing:.28em;
+}
+.eyebrow i { position:relative; height:1px; width:42px; background:linear-gradient(90deg,transparent,#ffd998c9) }
+.eyebrow i:last-child { transform:scaleX(-1) }
+.eyebrow i::after {
+  content:""; position:absolute; width:5px; height:5px; right:0; top:-2px;
+  background:currentColor; transform:rotate(45deg); box-shadow:0 0 9px #ffd893a1;
+}
+#wish-card h2 { margin: 10px 0 13px .13em; font-size: clamp(32px,5dvh,44px) }
+.wish-dates { font:clamp(15px,4.2vw,18px) var(--serif); letter-spacing:.09em }
+.wish-dates span { color:#ffbcba; margin:0 .3em }
+#wish-card p { font:16px var(--serif); margin:10px 0 0; letter-spacing:.1em }
+.wish-panel {
+  position: relative; margin-top: 22px; padding-top: 22px;
+  background: linear-gradient(90deg, transparent, #ffd5a767 45%, transparent 49% 51%, #ffd5a767 55%, transparent) top center / 96% 1px no-repeat;
+}
+.wish-panel::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 5px; height: 5px;
+  transform: translate(-50%, -40%) rotate(45deg); background: #ffe4c3; box-shadow: 0 0 8px #ffbc8b;
+}
+#wish-input {
+  display: block; width: 100%; padding: 11px 13px; resize: none;
+  border: 1px solid #ffd4bb47; border-radius: 12px;
+  background: linear-gradient(transparent calc(100% - 1px), #eeb79721 0) 0 0 / 100% 1.65em content-box local, #0a071280;
+  scrollbar-width: thin;
+  font: 16px/1.65 var(--sans); letter-spacing: .04em; color: var(--ivory);
+  caret-color: var(--gold); transition: border-color .25s, box-shadow .25s;
+}
+#wish-input::placeholder { color: #e7d9debb; font-size: clamp(13px,3.6vw,15px) }
+#wish-input:focus { outline: none; border-color: #ffdebbba; box-shadow: 0 0 15px #ffaf9233 }
+.wish-actions { display: flex; align-items: center; justify-content: center; gap: clamp(8px,3vw,16px); margin-top: 18px }
+.wish-actions [type=submit] {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 44px; padding: 0 clamp(12px,6vw,26px); white-space: nowrap; border-radius: 30px; border: 1px solid #ffd7bebb;
+  color: #fff1de; background: linear-gradient(120deg, #c5816155, #ffceb121 56%, #f6a5bc38);
+  box-shadow: inset 0 0 14px #ffa17c1f, 0 0 20px #ea977023;
+  font-size: 15px; letter-spacing: .14em; transition: box-shadow .25s;
+}
+.wish-actions [type=submit]:hover { box-shadow: inset 0 0 20px #ffa17c42, 0 0 25px #ea977044 }
+.wish-actions svg, .wish-label svg { width: 19px; color: var(--gold); filter: drop-shadow(0 0 5px #ffca78aa) }
+.wish-result { animation: appear .6s ease both }
+.wish-label {
+  display: flex; gap: 8px; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 13px; letter-spacing: .16em;
+}
+.wish-label svg { fill: currentColor }
+.wish-text {
+  margin: 12px 0 14px; max-height: min(22dvh, 8.5em); overflow-y: auto;
+  font: 18px/1.7 var(--sans); letter-spacing: .06em; color: var(--ivory);
+  white-space: pre-wrap; overflow-wrap: anywhere; text-shadow: 0 0 14px #ffaf7299;
+  scrollbar-width: thin;
+}
+.wish-hint, .wish-storage { font-size: 13px; line-height: 1.8; color: #f3d7cf; text-wrap: balance }
+.wish-panel :is([data-edit], [data-cancel]) {
+  min-height: 40px; padding: 0 6px; font-size: 13px; color: #ebdeedc4;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #ebdeed55;
+}
+.wish-panel :is([data-edit], [data-cancel]):hover { color: var(--gold) }
+@media (max-height: 560px) {
+  #wish-card { padding-block: 16px }
+  #wish-card > svg { display: none }
+  #wish-card h2 { margin: 4px 0; font-size: 26px }
+  #wish-card p { margin-top: 5px }
+  .wish-panel { margin-top: 13px; padding-top: 13px }
+  #wish-input { padding-block: 6px }
+  .wish-actions { margin-top: 10px }
+}
+@media (max-height: 430px) {
+  #wish-card { max-height: calc(100dvh - 14px); padding-block: 15px }
+  #wish-card .eyebrow { margin-top: 2px }
+  #wish-card [data-close] { top: 5px; right: 6px }
+  #wish-card .wish-dates, #wish-card p { display: inline-block; font-size: 14px; margin-inline: 8px }
+  #wish-card b { font-size: 16px; margin: 0 1px }
+}
+@media (max-height: 330px), (max-height: 420px) and (max-width: 435px) {
+  #wish-card h2 { display: none }
+}
+.wish-blessing:not(:empty) {
+  position:fixed; z-index:7; top:max(calc(var(--top) + 45px),10dvh); left:50%; translate:-50% 0;
+  pointer-events:none; white-space:nowrap; text-align:center;
+  font:400 clamp(14px,3.9vw,21px)/1.8 var(--light); letter-spacing:.09em;
+  color:#ffebca; text-shadow:0 1px 5px #090411,0 0 13px #ffbb82;
+  background:radial-gradient(ellipse closest-side,#100912eb 55%,transparent); padding:14px min(5vw,48px);
+  animation:blessing 3.5s ease both;
+}
+@media (min-width: 680px) and (max-height: 640px) {
+  .wish-blessing:not(:empty) { top: min(12px, 1dvh); font-size: 16px }
+}
+@keyframes blessing {
+  0% { opacity:0; transform:translateY(8px) }
+  17%,75% { opacity:1 }
+  100% { opacity:0; transform:translateY(-6px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .wish-blessing:not(:empty) { animation:none }
+}

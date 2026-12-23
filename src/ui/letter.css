@@ -1,0 +1,90 @@
+#letter-modal {
+  --inset: clamp(15px, 4.45vw, 40px);
+  --ink: #53352d;
+  --rose: #b65e53;
+  width: min(93vw, 626px); max-width: none; max-height: min(91dvh, 940px);
+  border: 1px solid #ffedd3; border-radius: 7px; padding: 0 11px clamp(15px, 2.8dvh, 26px);
+  color: var(--ink); overflow: hidden; color-scheme: light;
+  background:
+    radial-gradient(ellipse 58% 54% at 0 0, #ffd6b86b, transparent),
+    radial-gradient(ellipse 85% 56% at 100% 100%, #f8be993d, transparent),
+    repeating-linear-gradient(0deg, #c9864105 0 1px, transparent 1px 3px),
+    linear-gradient(125deg, #fff6e8, #f9f0e3 62%, #fff6ec);
+  box-shadow: 0 22px 120px #04000cc9, 0 0 58px #ffb48320, inset 0 0 24px #b4654017;
+}
+#letter-modal[open] {
+  display: flex; flex-direction: column;
+  animation: unfold-letter .89s .33s cubic-bezier(.19,.78,.24,1) both;
+}
+#letter-modal::backdrop {
+  background: #0603109c; backdrop-filter: blur(6px);
+  animation: dim-letter .77s .43s ease both;
+}
+@keyframes unfold-letter {
+  0% { opacity:0; transform:translate(var(--origin-x),var(--origin-y)) scale(.06) rotate(-11deg) }
+  18% { opacity:.95; clip-path:inset(33% 0); transform:translate(calc(.77 * var(--origin-x)),calc(.53 * var(--origin-y))) scale(.31) rotate(-7deg) }
+  48% { clip-path:inset(24% 0); transform:translateY(2%) scale(.86) rotate(1deg) }
+  100% { clip-path:inset(-160px); opacity:1; transform:none }
+}
+@keyframes dim-letter { from { background: transparent; backdrop-filter: blur(0) } }
+#letter-modal::before, #letter-modal::after {
+  content: ''; position:absolute; inset:8px; pointer-events:none; border:1px solid #ae6a424f;
+}
+#letter-modal::after { inset:11px; border-color:#c68f642e }
+#letter-modal [data-close] {
+  position:absolute; right:12px; top:11px; width:42px; height:42px; z-index:1;
+  display:grid; place-items:center; border-radius:50%; color:#71493b;
+}
+#letter-modal [data-close]:hover { background:#a4502514 }
+#letter-modal [data-close]:focus-visible { outline:1px solid currentColor; outline-offset:-3px }
+.letter-mark {
+  display:flex; flex:none; align-items:center; justify-content:center; gap:5px;
+  color:#ae6048; height:clamp(56px,9dvh,79px); padding-top:14px;
+}
+.letter-mark svg { height:100%; width:auto }
+.letter-mark svg stop { stop-color:#904933 }
+.letter-mark svg path:last-of-type { fill:#d68f61 }
+.letter-mark::before, .letter-mark::after {
+  content:''; height:1px; width:min(14vw,90px);
+  background:linear-gradient(90deg,transparent,#b17b5780);
+}
+.letter-mark::after { transform:scaleX(-1) }
+#letter-modal article {
+  overflow:auto; overscroll-behavior:contain; overflow-wrap:anywhere;
+  padding:0 var(--inset) 11px; scrollbar-width:thin; scrollbar-color:#a35c404d transparent;
+}
+.letter-body span { white-space:nowrap }
+#letter-modal .has-more { mask-image:linear-gradient(black calc(100% - 40px), transparent 99%) }
+.letter-more {
+  position:absolute; bottom:11px; left:50%; transform:translateX(-50%);
+  display:grid; place-items:center; height:38px; width:110px; color:#995338;
+}
+.letter-more:focus-visible { outline-color:currentColor; outline-offset:-3px }
+#letter-modal article:focus-visible { outline:1px solid #b481514a; outline-offset:-1px }
+#letter-title {
+  margin:0 0 clamp(14px,2.5dvh,26px); padding-left:.14em; text-align:center;
+  font:400 clamp(23px,4vw,30px)/1.65 var(--serif); color:#793f36; letter-spacing:.14em;
+  text-shadow:none;
+}
+.letter-body {
+  font:400 clamp(16px,1.33vw,18px)/1.94 "Kaiti SC","KaiTi","STKaiti","Songti SC",var(--sans);
+  letter-spacing:.04em; white-space:pre-wrap; line-break:strict; text-align:justify;
+  text-wrap:pretty; font-variant-numeric:lining-nums;
+}
+.letter-body p { margin:0 0 1em }
+.letter-body p:last-child { margin-bottom:0 }
+#letter-modal footer {
+  display:flex; align-items:center; justify-content:space-between; gap:9px;
+  text-align:right; white-space:pre-wrap;
+  font:400 clamp(20px,3.5vw,24px)/1.7 "Kaiti SC","KaiTi","STKaiti",var(--serif); letter-spacing:.13em; color:#934935;
+  margin-top:clamp(13px,2.5dvh,31px);
+}
+.postmark { width:clamp(53px,10dvh,78px); max-width:24%; flex:none; color:#b24c42; opacity:.69; transform:rotate(-16deg) }
+@media (max-height:500px) {
+  #letter-modal { max-height:96dvh }
+  .letter-mark { height:42px; padding-top:11px }
+  #letter-modal [data-close] { top:5px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #letter-modal[open], #letter-modal::backdrop { animation:none }
+}
